@@ -179,7 +179,7 @@ export const SQLITE_MIGRATIONS: readonly SqliteMigration[] = [
             CREATE INDEX IF NOT EXISTS idx_tickets_guild_number ON tickets(guild_id, ticket_number);
             CREATE TABLE IF NOT EXISTS triggers (
                 id INTEGER PRIMARY KEY AUTOINCREMENT, guild_id TEXT NOT NULL,
-                trigger TEXT NOT NULL, response TEXT NOT NULL
+                trigger_text TEXT NOT NULL, response TEXT NOT NULL
             );
             CREATE INDEX IF NOT EXISTS idx_triggers_guild ON triggers(guild_id);
             CREATE TABLE IF NOT EXISTS warns (
