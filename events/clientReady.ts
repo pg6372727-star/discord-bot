@@ -32,7 +32,7 @@ module.exports = {
         // Deferred to READY so client.user.id is populated and the gateway is fully connected.
         await client.lavalink.init({ id: client.user.id, username: client.user.username });
 
-        const activityName = process.env.BOT_ACTIVITY_NAME;
+        const activityName = process.env.BOT_ACTIVITY_NAME || 'Kaaju 💤';
         if (activityName) {
             const activityType = ActivityType[process.env.BOT_ACTIVITY_TYPE] ?? ActivityType.Watching;
             client.user.setPresence({
