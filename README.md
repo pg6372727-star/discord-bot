@@ -1,6 +1,6 @@
-# Discord Bot
+# Kaaju 💤
 
-### A Discord bot built with [discord.js](https://github.com/discordjs/discord.js), Lavalink, and MongoDB
+### Kaaju 💤 — a multipurpose Discord bot with Lavalink music and community tools
 
 [About](#about) • [Features](#features) • [Highlights](#highlights) • [Commands](#commands) • [Installation](#installation) • [Dashboard](#dashboard) • [Dependencies](#dependencies) • [Testing](#testing) • [Documentation](#documentation) • [Contributing](#contributing) • [Changelog](#changelog) • [Security](#security) • [License](#license)
 
@@ -8,7 +8,7 @@
 
 ## About
 
-An open-source Discord bot with slash commands organized by category, XP leveling, music playback via Lavalink, and MongoDB data storage.
+Kaaju 💤 is a multipurpose Discord bot built with discord.js and Lavalink, with music playback, moderation, leveling, economy, tickets, and community tools. The current source release still uses MongoDB for persistence; the SQLite migration is being handled separately and is not yet complete.
 
 If you find this useful, consider leaving a star.
 
@@ -44,7 +44,7 @@ If you find this useful, consider leaving a star.
 
 **Community tools:** Tickets, starboard, reaction roles, giveaways, a suggestion box with staff review, welcome/farewell messages, birthday announcements, autorole, temp voice channels, a two-step embed builder, and personal reminders.
 
-**Infrastructure:** AFK detection, Docker support with Lavalink and MongoDB, graceful shutdown for clean restarts.
+**Infrastructure:** AFK detection, Docker support with Lavalink and persistent database storage, graceful shutdown for clean restarts.
 
 ---
 
