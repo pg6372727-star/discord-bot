@@ -9,8 +9,21 @@ import log from '../utils/log';
 const logger = log.scope('index');
 import { attachConnectionLogging } from '../utils/dbLogging';
 import { checkEnv } from '../utils/envCheck';
+import { closeDatabase, getDatabase, runMigrations } from '../utils/sqlite';
+import { SQLITE_MIGRATIONS } from '../utils/sqliteMigrations';
 
 checkEnv(process.env, logger);
+
+// Prepare the SQLite schema during the transition. MongoDB remains authoritative
+// until every model and dashboard operation has been migrated and data imported.
+try {
+    runMigrations(getDatabase(), SQLITE_MIGRATIONS);
+    logger.info('SQLite schema ready (migration mode; MongoDB remains authoritative)');
+} catch (err) {
+    logger.error('SQLite schema initialization failed:', err);
+    closeDatabase();
+    process.exit(1);
+}
 
 const client = new Client({
     intents: [
@@ -54,6 +67,7 @@ async function shutdown(signal: string, exitCode = 0) {
     try {
         client.destroy();
         await mongoose.connection.close();
+        closeDatabase();
     } catch (err) {
         logger.error('Error during shutdown:', err);
     }
