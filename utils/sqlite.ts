@@ -100,8 +100,6 @@ export function runMigrations(
         }
     }
 
-    applied.finalize();
-    record.finalize();
 }
 
 /** Runs a synchronous group of database operations as one transaction. */
