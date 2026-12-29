@@ -7,7 +7,7 @@
   "type": "commonjs",
   "main": "dist/src/index.js",
   "engines": {
-    "node": ">=22.0.0"
+    "node": ">=24.15.0"
   },
   "scripts": {
     "start": "docker compose up -d",
