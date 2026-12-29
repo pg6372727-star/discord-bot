@@ -1,5 +1,6 @@
 import { DatabaseSync } from 'node:sqlite';
 import { createDatabase, runMigrations, withTransaction } from '../../utils/sqlite';
+import { SQLITE_MIGRATIONS } from '../../utils/sqliteMigrations';
 
 describe('SQLite foundation', () => {
     let db: DatabaseSync;
@@ -10,6 +11,32 @@ describe('SQLite foundation', () => {
 
     afterEach(() => {
         db.close();
+    });
+
+
+    test('creates all 28 former MongoDB collections in SQLite', () => {
+        runMigrations(db, SQLITE_MIGRATIONS);
+
+        const rows = db.prepare(
+            "SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%' ORDER BY name",
+        ).all() as Array<{ name: string }>;
+        const tables = rows.map(row => row.name).filter(name => name !== 'schema_migrations');
+
+        expect(tables).toHaveLength(28);
+        expect(tables).toContain('guilds');
+        expect(tables).toContain('music_players');
+        expect(tables).toContain('music_queues');
+        expect(tables).toContain('tickets');
+        expect(tables).toContain('wordle');
+
+        const guildColumns = db.prepare('PRAGMA table_info(guilds)').all() as Array<{ name: string }>;
+        expect(guildColumns.map(column => column.name)).toContain('warn_thresholds');
+        expect(guildColumns.map(column => column.name)).toContain('level_roles');
+
+        const indexes = db.prepare(
+            "SELECT name FROM sqlite_master WHERE type = 'index' AND name = 'idx_economy_leaderboard'",
+        ).all();
+        expect(indexes).toHaveLength(1);
     });
 
     test('applies each migration once in version order', () => {
